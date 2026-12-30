@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment and credentials
+.env*
+!.env.example
+*.pem
+*.key
+
+# Vercel
+.vercel/
+
+# Test output
+test-results/
+playwright-report/
+reports/
+coverage/
+
+# Logs, editors and system files
+*.log
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# Written by `next dev`
+AGENTS.md
+CLAUDE.md
+
+# Private working notes
+portfolio-brief.md
+PROGRESS.md
+
+# Shows a personal phone number
+public/aarush-sharma-cv.pdf
