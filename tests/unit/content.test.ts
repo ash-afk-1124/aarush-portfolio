@@ -6,13 +6,13 @@ import { getNextProject, getProject, projects } from '@/content/projects';
 describe('projects', () => {
   it('has exactly the five agreed projects', () => {
     expect(projects.map((p) => p.slug)).toEqual([
-      'whatifmate', 'the-crown-blackjack', 'suited', 'finsight', 'spotify-playlist-creator',
+      'the-crown-blackjack', 'whatifmate', 'suited', 'finsight', 'spotify-playlist-creator',
     ]);
   });
   it('links each project to the next and wraps around', () => {
-    expect(getNextProject('whatifmate').slug).toBe('the-crown-blackjack');
-    expect(getNextProject('the-crown-blackjack').slug).toBe('suited');
-    expect(getNextProject('spotify-playlist-creator').slug).toBe('whatifmate');
+    expect(getNextProject('the-crown-blackjack').slug).toBe('whatifmate');
+    expect(getNextProject('whatifmate').slug).toBe('suited');
+    expect(getNextProject('spotify-playlist-creator').slug).toBe('the-crown-blackjack');
   });
   it('returns nothing for an unknown slug', () => expect(getProject('nope')).toBeUndefined());
 });

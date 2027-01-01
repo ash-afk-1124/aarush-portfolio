@@ -79,8 +79,8 @@ function Feature({ slug }: { slug: ProjectSlug }) {
 export function Work() {
   return (
     <div className="grid gap-20 lg:gap-32">
-      <Feature slug="whatifmate" />
       <Feature slug="the-crown-blackjack" />
+      <Feature slug="whatifmate" />
       <Entry slug="suited" art="lg:col-span-9" text="lg:col-span-3 lg:self-end" />
       <div className="grid gap-20 lg:grid-cols-12 lg:gap-x-6">
         <Entry slug="finsight" className="content-start lg:col-span-7" art="lg:col-span-12" text="lg:col-span-12" />

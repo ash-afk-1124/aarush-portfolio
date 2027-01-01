@@ -23,7 +23,7 @@ test('the old address redirects permanently', async ({ page, request }) => {
 
 test('the homepage lists projects in the agreed order', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#work article h3')).toHaveText(['WhatIfMate', 'The Crown Blackjack', 'SUITED', 'FinSight', 'Spotify Playlist Creator']);
+  await expect(page.locator('#work article h3')).toHaveText(['The Crown Blackjack', 'WhatIfMate', 'SUITED', 'FinSight', 'Spotify Playlist Creator']);
   await expect(page.locator('body')).not.toContainText('AI Video Studio');
 });
 
@@ -104,6 +104,7 @@ test('structured data describes the project and its public videos', async ({ pag
   await page.goto(path);
   const data = JSON.parse((await page.locator('article script[type="application/ld+json"]').textContent()) ?? '');
   expect(data.name).toBe('WhatIfMate');
+  expect(data.sameAs).toEqual(['https://www.youtube.com/@WhatIfMate00', 'https://www.instagram.com/whatifmate0/']);
   expect(data.video.map((video: { embedUrl: string }) => video.embedUrl.split('/').pop())).toEqual(['AfgijPsb29g', 'mbfZKzUY-vI', '6LkQHpm6EhE']);
 });
 

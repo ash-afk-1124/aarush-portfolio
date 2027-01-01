@@ -2,7 +2,7 @@ import { caseHeading } from '@/components/section';
 import { RevealOnce } from '@/components/reveal-once';
 import type { Project } from '@/content/projects';
 import { site } from '@/content/site';
-import { channel, renderer, stages, videos } from '@/content/whatifmate';
+import { accounts, renderer, stages, videos } from '@/content/whatifmate';
 import { Benchmark } from './benchmark';
 import { Pipeline } from './pipeline';
 import { Showcase } from './showcase';
@@ -15,7 +15,13 @@ export function WhatIfMateIntro() {
         <p className="mt-4 max-w-[40ch] text-muted">
           These are public on the channel. They contain some strong language. YouTube loads only when you press play.
         </p>
-        <a href={channel.href} className="prose-link mt-2 inline-flex min-h-11 items-center">{channel.label}</a>
+        <div className="mt-2 flex flex-wrap gap-x-6">
+          {accounts.map((account) => (
+            <a key={account.href} href={account.href} className="prose-link inline-flex min-h-11 items-center">
+              WhatIfMate on {account.label}
+            </a>
+          ))}
+        </div>
       </div>
       <div className="min-w-0 lg:col-span-8">
         <Showcase />
@@ -89,7 +95,7 @@ export function whatifmateData(project: Project) {
     headline: `${project.title}: ${project.category}`,
     description: project.tagline,
     url,
-    sameAs: channel.href,
+    sameAs: accounts.map((account) => account.href),
     author: { '@type': 'Person', name: site.name, url: site.url },
     video: videos.map((video) => ({
       '@type': 'VideoObject',

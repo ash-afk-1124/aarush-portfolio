@@ -9,7 +9,10 @@ import tonight from '@/assets/whatifmate/tonight.webp';
 
 // Every figure here was checked against the project's own records on 1 January 2027.
 
-export const channel = { label: 'WhatIfMate on YouTube', href: 'https://www.youtube.com/@WhatIfMate00' };
+export const accounts = [
+  { label: 'YouTube', href: 'https://www.youtube.com/@WhatIfMate00' },
+  { label: 'Instagram', href: 'https://www.instagram.com/whatifmate0/' },
+] as const;
 
 /** Frames from published videos only. The outer two are hidden on narrow screens. */
 export const frames = [clock, eclipse, horse, eye, moon] as const;

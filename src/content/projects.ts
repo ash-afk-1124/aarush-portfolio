@@ -1,4 +1,4 @@
-import { channel, stages } from './whatifmate';
+import { accounts, stages } from './whatifmate';
 
 export type ProjectSlug =
   | 'whatifmate'
@@ -29,52 +29,6 @@ export type Project = {
 };
 
 export const projects: readonly Project[] = [
-  {
-    slug: 'whatifmate',
-    title: 'WhatIfMate',
-    tagline: 'A production engine that turns daft hypothetical questions into narrated 3D explainers.',
-    category: 'AI Video Production Engine',
-    ownership: 'Individual project',
-    summary:
-      'An independent entertainment channel, and the automated system that makes its videos. It combines AI-assisted storytelling, GPU-rendered 3D animation, generated narration and programmatic editing, and it runs on a laptop.',
-    problem:
-      'A one-minute explainer needs research, a script, narration, animation, editing and checking, and a late change to one line can undo most of it. I wanted to automate the stages that repeat, keep the creative decisions in human hands, and hold a steady standard on a machine with 8 GB of memory.',
-    contribution: [
-      'Came up with the channel, its voice and the rules every script follows.',
-      'Shaped the architecture: which stages exist, what passes between them and what may run unattended.',
-      'Directed the development. Claude Code wrote most of the code and drafts the scripts. I set the requirements, reviewed the results and decided what stayed.',
-      'Set up the renderer comparison, weighed the measurements and chose the direction.',
-      'Judge the picture and the voice, and send work back when it falls short.',
-      'Run the channel and publish every video by hand.',
-    ],
-    stack: ['Python', 'ModernGL (OpenGL)', 'GLSL', 'NumPy', 'Pillow', 'FFmpeg', 'Chatterbox speech', 'Whisper recognition', 'Claude Code'],
-    experimental: ['Blender'],
-    decisions: [
-      {
-        title: 'The voice sets the clock',
-        body: 'Shots, captions, effects and music are tied to spoken words, not to seconds. When a line changes, everything attached to it moves too.',
-      },
-      {
-        title: 'Scenes are written as shaders',
-        body: 'The 3D worlds are small GPU programs that work out shape, light and movement from the current time. A shared kit supplies figures, shadows and lighting, so each new scene starts with most of its parts.',
-      },
-      {
-        title: 'Stages exchange files',
-        body: 'The script, voice, timeline and picture are separate steps. Recorded voices are kept, so changing a shot does not mean recording the narration again.',
-      },
-      {
-        title: 'Interrupted work carries on',
-        body: 'The queue skips finished videos and tries again once after an error. The newest version also saves each render in ten-second parts, so a stopped one resumes from the last whole part.',
-      },
-      {
-        title: 'Only replaceable files are deleted',
-        body: 'Files are sorted into safe to remake, ask first and never delete. One clean-up on 1 January 2027 recovered 6.6 GB, mostly test renders.',
-      },
-    ],
-    flow: { title: 'One line, ten stages', steps: stages },
-    illustration: 'Frames from three published videos.',
-    links: [{ label: 'Visit the channel', href: channel.href }],
-  },
   {
     slug: 'the-crown-blackjack',
     title: 'The Crown Blackjack',
@@ -121,6 +75,52 @@ export const projects: readonly Project[] = [
     },
     illustration: 'An illustrative hand, drawn for this site. It is not a screenshot of the game.',
     links: [{ label: 'Play the live version', href: 'https://thecrownblackjack.sharmaaarush.com' }],
+  },
+  {
+    slug: 'whatifmate',
+    title: 'WhatIfMate',
+    tagline: 'A production engine that turns daft hypothetical questions into narrated 3D explainers.',
+    category: 'AI Video Production Engine',
+    ownership: 'Individual project',
+    summary:
+      'An independent entertainment channel, and the automated system that makes its videos. It combines AI-assisted storytelling, GPU-rendered 3D animation, generated narration and programmatic editing, and it runs on a laptop.',
+    problem:
+      'A one-minute explainer needs research, a script, narration, animation, editing and checking, and a late change to one line can undo most of it. I wanted to automate the stages that repeat, keep the creative decisions in human hands, and hold a steady standard on a machine with 8 GB of memory.',
+    contribution: [
+      'Came up with the channel, its voice and the rules every script follows.',
+      'Shaped the architecture: which stages exist, what passes between them and what may run unattended.',
+      'Directed the development. Claude Code wrote most of the code and drafts the scripts. I set the requirements, reviewed the results and decided what stayed.',
+      'Set up the renderer comparison, weighed the measurements and chose the direction.',
+      'Judge the picture and the voice, and send work back when it falls short.',
+      'Run the channel and publish every video by hand.',
+    ],
+    stack: ['Python', 'ModernGL (OpenGL)', 'GLSL', 'NumPy', 'Pillow', 'FFmpeg', 'Chatterbox speech', 'Whisper recognition', 'Claude Code'],
+    experimental: ['Blender'],
+    decisions: [
+      {
+        title: 'The voice sets the clock',
+        body: 'Shots, captions, effects and music are tied to spoken words, not to seconds. When a line changes, everything attached to it moves too.',
+      },
+      {
+        title: 'Scenes are written as shaders',
+        body: 'The 3D worlds are small GPU programs that work out shape, light and movement from the current time. A shared kit supplies figures, shadows and lighting, so each new scene starts with most of its parts.',
+      },
+      {
+        title: 'Stages exchange files',
+        body: 'The script, voice, timeline and picture are separate steps. Recorded voices are kept, so changing a shot does not mean recording the narration again.',
+      },
+      {
+        title: 'Interrupted work carries on',
+        body: 'The queue skips finished videos and tries again once after an error. The newest version also saves each render in ten-second parts, so a stopped one resumes from the last whole part.',
+      },
+      {
+        title: 'Only replaceable files are deleted',
+        body: 'Files are sorted into safe to remake, ask first and never delete. One clean-up on 1 January 2027 recovered 6.6 GB, mostly test renders.',
+      },
+    ],
+    flow: { title: 'One line, ten stages', steps: stages },
+    illustration: 'Frames from three published videos.',
+    links: accounts,
   },
   {
     slug: 'suited',

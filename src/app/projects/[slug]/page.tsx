@@ -75,11 +75,15 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
                   <p className="mt-2 text-muted">{project.experimental.join(', ')}</p>
                 </>
               )}
-              {project.links.map((link) => (
-                <a key={link.href} href={link.href} className="button button-primary mt-6">
-                  {link.label}
-                </a>
-              ))}
+              {project.links.length > 0 && (
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {project.links.map((link, i) => (
+                    <a key={link.href} href={link.href} className={`button ${i ? '' : 'button-primary'}`}>
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </section>
