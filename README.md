@@ -4,7 +4,7 @@ The source of [portfolio.sharmaaarush.com](https://portfolio.sharmaaarush.com): 
 
 ## Features
 
-- Five case studies with original SVG illustrations, including a blackjack hand you can step through
+- Five case studies, including a blackjack hand you can step through and an interactive tour of a video production pipeline
 - Dark and light themes, with a 500 ms sweep between them and no flash on load
 - Eased scrolling for mouse wheels and section links, with trackpads and touch left native
 - Filterable experience timeline that expands in place

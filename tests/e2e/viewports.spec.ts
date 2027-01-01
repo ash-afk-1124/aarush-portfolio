@@ -9,7 +9,7 @@ const sizes = [
 // Small groups run in parallel, which keeps the slowest engine from holding up the suite.
 const groups = Array.from({ length: 4 }, (_, i) => sizes.filter((_, index) => index % 4 === i));
 
-for (const route of ['/', '/projects/the-crown-blackjack', '/projects/spotify-playlist-creator', '/projects/nope']) {
+for (const route of ['/', '/projects/whatifmate', '/projects/the-crown-blackjack', '/projects/spotify-playlist-creator', '/projects/nope']) {
   for (const group of groups)
   test(`${route} fits ${group.map((size) => size.join('x')).join(', ')}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -25,7 +25,7 @@ for (const route of ['/', '/projects/the-crown-blackjack', '/projects/spotify-pl
         return {
           overflow: document.documentElement.scrollWidth - width,
           outside: text
-            .filter((e) => !e.closest('.sr-only, .bj-stage, [aria-hidden="true"], a[href="#main"]') && !e.matches('.sr-only'))
+            .filter((e) => !e.closest('.sr-only, .bj-stage, .wim-reel, [aria-hidden="true"], a[href="#main"]') && !e.matches('.sr-only'))
             .filter((e) => {
               const box = e.getBoundingClientRect();
               return box.width > 0 && (box.left < -1 || box.right > width + 1 || e.scrollWidth > e.clientWidth + 2) && getComputedStyle(e).display !== 'inline';

@@ -17,5 +17,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     if (last && `${last} ${word}`.length <= 9) return [...all.slice(0, -1), `${last} ${word}`];
     return [...all, word];
   }, []);
-  return socialImage(lines, `${site.name}, case study`, lines.length > 2 ? 152 : 200);
+  // One long word needs a smaller size to clear the slash.
+  const longest = Math.max(...lines.map((line) => line.length));
+  return socialImage(lines, `${site.name}, case study`, lines.length > 2 ? 152 : longest > 9 ? 176 : 200);
 }

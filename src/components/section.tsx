@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
 
+/** Headings inside a case study. */
+export const caseHeading = 'display text-[clamp(2.25rem,4.4vw,4rem)] lg:col-span-4';
+
 export function Section({ id, index, title, children }: { id: string; index: string; title: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="pt-20 lg:pt-32">

@@ -440,6 +440,145 @@
       opacity 160ms;
   }
 
+  /* ---------- WhatIfMate ---------- */
+  .wim-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    overflow: hidden;
+    aspect-ratio: 27 / 16;
+    background: var(--bg);
+  }
+  .wim-strip > div {
+    /* Taller than the window by the drift distance, so no edge ever shows. */
+    margin-block: -8px;
+  }
+  .wim-strip > .drift {
+    --drift: 8px;
+  }
+  .wim-strip > .drift-back {
+    --drift: -8px;
+  }
+  .wim-strip img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .wim-strip > :is(:first-child, :last-child) {
+    display: none;
+  }
+  @media (min-width: 40rem) {
+    .wim-strip {
+      grid-template-columns: repeat(5, 1fr);
+      aspect-ratio: 45 / 16;
+    }
+    .wim-strip > :is(:first-child, :last-child) {
+      display: block;
+    }
+  }
+
+  /* A row that scrolls sideways on phones, and a plain grid from tablets up. */
+  .wim-reel {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(72%, 18rem);
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    padding-bottom: 0.75rem;
+  }
+  .wim-reel > li {
+    scroll-snap-align: start;
+  }
+  @media (min-width: 40rem) {
+    .wim-reel {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      overflow: visible;
+      padding-bottom: 0;
+    }
+  }
+  .wim-poster {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+  }
+  .wim-poster video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 180ms;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .wim-poster:hover video {
+      opacity: 1;
+    }
+  }
+  .wim-play {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding-inline: 1rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+  .wim-poster:hover .wim-play {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .wim-artefact {
+    display: grid;
+    place-items: center start;
+    min-width: 0;
+    min-height: 21rem;
+    padding: 1.25rem;
+    animation: settle 360ms var(--ease-out);
+  }
+  @media (min-width: 64rem) {
+    .wim-artefact {
+      min-height: 30rem;
+      padding: 2rem;
+    }
+  }
+  /* Filled: no one is involved. Half: a person and a model. Outline: a person. */
+  .wim-mode {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--accent);
+  }
+  .wim-mode[data-mode='Automated'] {
+    background: var(--accent);
+  }
+  .wim-mode[data-mode='AI-assisted'] {
+    background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+  }
+  .wim-bar {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(var(--share));
+    transform-origin: left;
+    transition: transform 520ms var(--ease-out);
+  }
+  [data-reveal='wait'] .wim-bar {
+    transform: scaleX(0);
+  }
+
   /* ---------- Disclosure ---------- */
   .entry summary {
     list-style: none;

@@ -76,44 +76,6 @@ function SuitedArt() {
   );
 }
 
-function VideoArt() {
-  const bars = Array.from({ length: 46 }, (_, i) => {
-    const envelope = 0.35 + 0.65 * Math.abs(Math.sin(i * 0.42));
-    return Math.round((16 + 74 * envelope * Math.abs(Math.sin(i * 1.7 + 1))) * 10) / 10;
-  });
-  return (
-    <Frame bg="#10141b" label="A narration waveform and a strip of drawn frames run in parallel, then join into one vertical video.">
-      <g fill="#78b8ff">
-        {bars.map((h, i) => (
-          <rect key={i} x={48 + i * 11.5} y={170 - h / 2} width="5.5" height={h} opacity={i < 27 ? 1 : 0.4} />
-        ))}
-      </g>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <g key={i} transform={`translate(${48 + i * 107} 330)`}>
-          <rect width="95" height="169" fill={i === 2 ? paper : '#1b2230'} />
-          <circle cx="47.5" cy="78" r={9 + i * 7} fill={i === 2 ? ink : '#33415a'} />
-          <path d={`M${34 + i * 3} ${120 - i * 8}h12l-${10 + i * 3} ${20 + i * 8}h-12Z`} fill={blue} />
-          <rect x="16" y="146" width={63 - i * 6} height="6" fill={i === 2 ? ink : '#55657f'} />
-        </g>
-      ))}
-      <path d="M356 84V556" stroke={blue} strokeWidth="4" />
-      <path d="M342 72H370L356 94Z" fill={blue} />
-      <path d="M575 170H610V415H575M610 292H640" fill="none" stroke="#55657f" strokeWidth="3" />
-      <g className="drift">
-      <g transform="translate(652 58)">
-        <rect width="260" height="524" fill={blue} />
-        <circle cx="130" cy="222" r="92" fill={ink} />
-        <path d="M136 120h46L124 324H78Z" fill={paper} />
-        <rect x="34" y="410" width="192" height="18" fill={paper} />
-        <rect x="34" y="440" width="128" height="18" fill={paper} />
-        <rect y="512" width="260" height="12" fill={ink} opacity="0.35" />
-        <rect y="512" width="150" height="12" fill={paper} />
-      </g>
-      </g>
-    </Frame>
-  );
-}
-
 function FinsightArt() {
   const x = 56;
   const w = 848;
@@ -167,7 +129,6 @@ function SpotifyArt() {
 
 export const illustrations = {
   suited: SuitedArt,
-  'ai-video-studio': VideoArt,
   finsight: FinsightArt,
   'spotify-playlist-creator': SpotifyArt,
 };

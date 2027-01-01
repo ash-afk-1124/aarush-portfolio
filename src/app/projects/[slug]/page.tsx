@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ProjectArt } from '@/components/project-art';
+import { caseHeading as heading } from '@/components/section';
+import { WhatIfMateEngineering, WhatIfMateIntro, whatifmateData } from '@/components/whatifmate/sections';
 import { getNextProject, getProject, projects } from '@/content/projects';
 
 export const dynamicParams = false;
@@ -19,15 +21,17 @@ export async function generateMetadata({ params }: PageProps<'/projects/[slug]'>
   };
 }
 
-const heading = 'display text-[clamp(2.25rem,4.4vw,4rem)] lg:col-span-4';
-
 export default async function ProjectPage({ params }: PageProps<'/projects/[slug]'>) {
   const project = getProject((await params).slug);
   if (!project) notFound();
   const next = getNextProject(project.slug);
+  const isWhatIfMate = project.slug === 'whatifmate';
 
   return (
     <article className="wrap pt-6 lg:pt-10">
+      {isWhatIfMate && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(whatifmateData(project)).replace(/</g, '\\u003c') }} />
+      )}
       <Link href={`/#${project.slug}`} className="prose-link inline-flex min-h-11 items-center">
         Back to all work
       </Link>
@@ -65,6 +69,12 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
                   </ul>
                 </>
               )}
+              {project.experimental && (
+                <>
+                  <h2 className="mt-5 font-semibold">Tested, not in main use</h2>
+                  <p className="mt-2 text-muted">{project.experimental.join(', ')}</p>
+                </>
+              )}
               {project.links.map((link) => (
                 <a key={link.href} href={link.href} className="button button-primary mt-6">
                   {link.label}
@@ -73,6 +83,8 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
             </div>
           )}
         </section>
+
+        {isWhatIfMate && <WhatIfMateIntro />}
 
         <section className="grid gap-5 lg:grid-cols-12 lg:gap-x-6">
           <h2 className={heading}>The problem</h2>
@@ -88,18 +100,22 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
           </ul>
         </section>
 
-        <section>
-          <h2 className={heading}>{project.flow.title}</h2>
-          <ol className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-x-6 gap-y-8">
-            {project.flow.steps.map((step, i) => (
-              <li key={step.name} className="border-t-2 border-accent pt-3">
-                <span className="index text-muted" aria-hidden="true">{i + 1}</span>
-                <h3 className="text-xl font-semibold">{step.name}</h3>
-                <p className="mt-1 max-w-[42ch] text-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        {isWhatIfMate ? (
+          <WhatIfMateEngineering />
+        ) : (
+          <section>
+            <h2 className={heading}>{project.flow.title}</h2>
+            <ol className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-x-6 gap-y-8">
+              {project.flow.steps.map((step, i) => (
+                <li key={step.name} className="border-t-2 border-accent pt-3">
+                  <span className="index text-muted" aria-hidden="true">{i + 1}</span>
+                  <h3 className="text-xl font-semibold">{step.name}</h3>
+                  <p className="mt-1 max-w-[42ch] text-muted">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <section className="grid gap-8 lg:grid-cols-12 lg:gap-x-6">
           <h2 className={heading}>Decisions</h2>

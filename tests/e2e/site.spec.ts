@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const slugs = ['the-crown-blackjack', 'suited', 'ai-video-studio', 'finsight', 'spotify-playlist-creator'];
+const slugs = ['whatifmate', 'the-crown-blackjack', 'suited', 'finsight', 'spotify-playlist-creator'];
 const routes = ['/', ...slugs.map((slug) => `/projects/${slug}`)];
 
 for (const route of routes) {
@@ -87,7 +87,7 @@ test('Download CV saves the exact PDF in public/', async ({ page }) => {
 test('the About section is text only', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#about p')).toHaveCount(2);
-  await expect(page.locator('img, picture')).toHaveCount(0);
+  await expect(page.locator('#about img, #about picture')).toHaveCount(0);
 });
 
 test('GitHub is a plain profile link', async ({ page }) => {

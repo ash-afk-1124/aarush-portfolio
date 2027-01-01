@@ -43,31 +43,45 @@ function Entry({ slug, className, art, text }: { slug: ProjectSlug; className?: 
   );
 }
 
-export function Work() {
-  const crown = get('the-crown-blackjack');
+/** Full width, for the two projects that lead the section. */
+function Feature({ slug }: { slug: ProjectSlug }) {
+  const project = get(slug);
+  const art = <ProjectArt project={project} />;
   return (
-    <div className="grid gap-20 lg:gap-32">
-      <article id={crown.slug} className="grid gap-6 lg:gap-8">
-        <ProjectArt project={crown} />
-        <div className="grid gap-4 lg:grid-cols-12 lg:gap-x-6">
-          <h3 className="display text-[clamp(2.75rem,7vw,6rem)] lg:col-span-7">{crown.title}</h3>
-          <div className="flex flex-col gap-3 lg:col-span-5 lg:pt-2">
-            <p className="max-w-[40ch] text-lg leading-snug">{crown.tagline}</p>
-            <Meta project={crown} />
-            <div className="flex flex-wrap gap-x-6">
-              <CaseLink project={crown} />
-              {crown.links.map((link) => (
-                <a key={link.href} href={link.href} className="prose-link inline-flex min-h-11 items-center">
-                  {link.label}
-                </a>
-              ))}
-            </div>
+    <article id={slug} className="drift-scope grid gap-6 lg:gap-8">
+      {/* The blackjack hand has its own controls, so it cannot sit inside a link. */}
+      {slug === 'the-crown-blackjack' ? (
+        art
+      ) : (
+        <Link href={`/projects/${slug}`} tabIndex={-1} aria-hidden="true" className="block">
+          {art}
+        </Link>
+      )}
+      <div className="grid gap-4 lg:grid-cols-12 lg:gap-x-6">
+        <h3 className="display text-[clamp(2.75rem,7vw,6rem)] lg:col-span-7">{project.title}</h3>
+        <div className="flex flex-col gap-3 lg:col-span-5 lg:pt-2">
+          <p className="max-w-[40ch] text-lg leading-snug">{project.tagline}</p>
+          <Meta project={project} />
+          <div className="flex flex-wrap gap-x-6">
+            <CaseLink project={project} />
+            {project.links.map((link) => (
+              <a key={link.href} href={link.href} className="prose-link inline-flex min-h-11 items-center">
+                {link.label}
+              </a>
+            ))}
           </div>
         </div>
-      </article>
+      </div>
+    </article>
+  );
+}
 
+export function Work() {
+  return (
+    <div className="grid gap-20 lg:gap-32">
+      <Feature slug="whatifmate" />
+      <Feature slug="the-crown-blackjack" />
       <Entry slug="suited" art="lg:col-span-9" text="lg:col-span-3 lg:self-end" />
-      <Entry slug="ai-video-studio" art="lg:order-2 lg:col-span-7" text="lg:order-1 lg:col-span-5" />
       <div className="grid gap-20 lg:grid-cols-12 lg:gap-x-6">
         <Entry slug="finsight" className="content-start lg:col-span-7" art="lg:col-span-12" text="lg:col-span-12" />
         <Entry

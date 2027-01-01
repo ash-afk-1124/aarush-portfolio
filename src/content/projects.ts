@@ -1,7 +1,9 @@
+import { channel, stages } from './whatifmate';
+
 export type ProjectSlug =
+  | 'whatifmate'
   | 'the-crown-blackjack'
   | 'suited'
-  | 'ai-video-studio'
   | 'finsight'
   | 'spotify-playlist-creator';
 
@@ -16,6 +18,8 @@ export type Project = {
   problem: string;
   contribution: readonly string[];
   stack: readonly string[];
+  /** Tested, but not part of the main production path. */
+  experimental?: readonly string[];
   decisions: readonly { title: string; body: string }[];
   /** The path the illustration describes, repeated as text. */
   flow: { title: string; steps: readonly { name: string; body: string }[] };
@@ -25,6 +29,52 @@ export type Project = {
 };
 
 export const projects: readonly Project[] = [
+  {
+    slug: 'whatifmate',
+    title: 'WhatIfMate',
+    tagline: 'A production engine that turns daft hypothetical questions into narrated 3D explainers.',
+    category: 'AI Video Production Engine',
+    ownership: 'Individual project',
+    summary:
+      'An independent entertainment channel, and the automated system that makes its videos. It combines AI-assisted storytelling, GPU-rendered 3D animation, generated narration and programmatic editing, and it runs on a laptop.',
+    problem:
+      'A one-minute explainer needs research, a script, narration, animation, editing and checking, and a late change to one line can undo most of it. I wanted to automate the stages that repeat, keep the creative decisions in human hands, and hold a steady standard on a machine with 8 GB of memory.',
+    contribution: [
+      'Came up with the channel, its voice and the rules every script follows.',
+      'Shaped the architecture: which stages exist, what passes between them and what may run unattended.',
+      'Directed the development. Claude Code wrote most of the code and drafts the scripts. I set the requirements, reviewed the results and decided what stayed.',
+      'Set up the renderer comparison, weighed the measurements and chose the direction.',
+      'Judge the picture and the voice, and send work back when it falls short.',
+      'Run the channel and publish every video by hand.',
+    ],
+    stack: ['Python', 'ModernGL (OpenGL)', 'GLSL', 'NumPy', 'Pillow', 'FFmpeg', 'Chatterbox speech', 'Whisper recognition', 'Claude Code'],
+    experimental: ['Blender'],
+    decisions: [
+      {
+        title: 'The voice sets the clock',
+        body: 'Shots, captions, effects and music are tied to spoken words, not to seconds. When a line changes, everything attached to it moves too.',
+      },
+      {
+        title: 'Scenes are written as shaders',
+        body: 'The 3D worlds are small GPU programs that work out shape, light and movement from the current time. A shared kit supplies figures, shadows and lighting, so each new scene starts with most of its parts.',
+      },
+      {
+        title: 'Stages exchange files',
+        body: 'The script, voice, timeline and picture are separate steps. Recorded voices are kept, so changing a shot does not mean recording the narration again.',
+      },
+      {
+        title: 'Interrupted work carries on',
+        body: 'The queue skips finished videos and tries again once after an error. The newest version also saves each render in ten-second parts, so a stopped one resumes from the last whole part.',
+      },
+      {
+        title: 'Only replaceable files are deleted',
+        body: 'Files are sorted into safe to remake, ask first and never delete. One clean-up on 1 January 2027 recovered 6.6 GB, mostly test renders.',
+      },
+    ],
+    flow: { title: 'One line, ten stages', steps: stages },
+    illustration: 'Frames from three published videos.',
+    links: [{ label: 'Visit the channel', href: channel.href }],
+  },
   {
     slug: 'the-crown-blackjack',
     title: 'The Crown Blackjack',
@@ -116,49 +166,6 @@ export const projects: readonly Project[] = [
     },
     illustration: 'An illustration of the process, drawn for this site. It is not a screenshot.',
     note: 'SUITED sits behind a private sign-in, so there is no public demo. Its image processing has been tested on synthetic garments only, so I make no claim about its accuracy on real wardrobes.',
-    links: [],
-  },
-  {
-    slug: 'ai-video-studio',
-    title: 'AI Video Studio',
-    tagline: 'A Python workflow that takes one question and assembles a short explainer.',
-    category: 'Production workflow',
-    ownership: 'Individual project',
-    summary:
-      'A command-line workflow for short vertical explainers. Narration, visuals and assembly are separate stages, each leaving files behind that can be checked or replaced on their own.',
-    problem:
-      'A forty-second video is a chain of small jobs, and a late change to one line of the script can undo all of them. I wanted a process where only the stage that changed has to run again, and where the facts are written down before anything is drawn.',
-    contribution: [
-      'Designed the stages and the files passed between them.',
-      'Wrote the narration, drawing and assembly tools.',
-      'Added the checks that run on every finished video.',
-    ],
-    stack: ['Python', 'Pillow', 'NumPy', 'FFmpeg'],
-    decisions: [
-      {
-        title: 'Facts before frames',
-        body: 'Every video begins with a specification and a separate sheet of facts. If a claim cannot be supported there, it does not reach the script.',
-      },
-      {
-        title: 'Three stages, three outputs',
-        body: 'Voice, visuals and assembly do not call each other. They exchange files, which makes each stage easy to inspect and cheap to repeat.',
-      },
-      {
-        title: 'Checked before it is posted',
-        body: 'Each run ends with a report on duration, format and loudness, plus a contact sheet of frames. Posting stays a manual step.',
-      },
-    ],
-    flow: {
-      title: 'The production sequence',
-      steps: [
-        { name: 'Question', body: 'A specification sets the script and a fact sheet supports it.' },
-        { name: 'Narration', body: 'The script becomes a voice track, which fixes the timing.' },
-        { name: 'Visuals', body: 'Frames are drawn in code to match that timing.' },
-        { name: 'Assembly', body: 'FFmpeg joins picture and sound into a 1080 by 1920 video.' },
-        { name: 'Check', body: 'A report and contact sheet are reviewed before anything is posted.' },
-      ],
-    },
-    illustration: 'An illustration of the sequence, drawn for this site. It is not a frame from a video.',
     links: [],
   },
   {

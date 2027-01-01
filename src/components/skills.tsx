@@ -24,6 +24,19 @@ function Score({ value }: { value: number }) {
   );
 }
 
+function Evidence({ slugs }: { slugs?: readonly string[] }) {
+  if (!slugs) return null;
+  return (
+    <p className="mt-2 flex flex-wrap gap-x-4 text-muted">
+      {slugs.map((slug) => (
+        <Link key={slug} href={`/projects/${slug}`} className="prose-link py-1">
+          {getProject(slug)?.title}
+        </Link>
+      ))}
+    </p>
+  );
+}
+
 export function Skills() {
   return (
     <>
@@ -44,6 +57,7 @@ export function Skills() {
               <>
                 <Meter score={group.score} />
                 <p className="mt-3 text-muted">{group.members.join(', ')}</p>
+                <Evidence slugs={group.projects} />
               </>
             ) : (
               <ul className="grid gap-5">
@@ -54,15 +68,7 @@ export function Skills() {
                       <Score value={item.score} />
                     </div>
                     <Meter score={item.score} />
-                    {item.projects && (
-                      <p className="mt-2 flex flex-wrap gap-x-4 text-muted">
-                        {item.projects.map((slug) => (
-                          <Link key={slug} href={`/projects/${slug}`} className="prose-link py-1">
-                            {getProject(slug)?.title}
-                          </Link>
-                        ))}
-                      </p>
-                    )}
+                    <Evidence slugs={item.projects} />
                   </li>
                 ))}
               </ul>
