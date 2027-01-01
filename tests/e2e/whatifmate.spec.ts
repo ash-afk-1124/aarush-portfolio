@@ -25,6 +25,9 @@ test('the homepage lists projects in the agreed order', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#work article h3')).toHaveText(['The Crown Blackjack', 'WhatIfMate', 'SUITED', 'FinSight', 'Spotify Playlist Creator']);
   await expect(page.locator('body')).not.toContainText('AI Video Studio');
+  // Each title comes before its artwork.
+  for (const article of await page.locator('#work article').all())
+    expect(await article.evaluate((el) => el.firstElementChild?.tagName)).toBe('H3');
 });
 
 test('YouTube loads only after play, and one video plays at a time', async ({ page }) => {

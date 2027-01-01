@@ -27,6 +27,7 @@ function Entry({ slug, className, art, text }: { slug: ProjectSlug; className?: 
   const project = get(slug);
   return (
     <article id={slug} className={`drift-scope grid gap-6 lg:grid-cols-12 lg:gap-x-6 ${className ?? ''}`}>
+      <h3 className="display text-[clamp(2.25rem,4.4vw,4rem)] lg:col-span-12">{project.title}</h3>
       {/* The text link below is the accessible one; this is a larger target for pointers. */}
       <Link href={`/projects/${slug}`} tabIndex={-1} aria-hidden="true" className={`block ${art}`}>
         <Tilt>
@@ -34,7 +35,6 @@ function Entry({ slug, className, art, text }: { slug: ProjectSlug; className?: 
         </Tilt>
       </Link>
       <div className={`flex flex-col gap-3 ${text}`}>
-        <h3 className="display text-[clamp(2.25rem,4.4vw,4rem)]">{project.title}</h3>
         <p className="max-w-[34ch] text-lg leading-snug">{project.tagline}</p>
         <Meta project={project} />
         <CaseLink project={project} />
@@ -49,6 +49,7 @@ function Feature({ slug }: { slug: ProjectSlug }) {
   const art = <ProjectArt project={project} />;
   return (
     <article id={slug} className="drift-scope grid gap-6 lg:gap-8">
+      <h3 className="display text-[clamp(2.25rem,5vw,4.5rem)]">{project.title}</h3>
       {/* The blackjack hand has its own controls, so it cannot sit inside a link. */}
       {slug === 'the-crown-blackjack' ? (
         art
@@ -58,9 +59,8 @@ function Feature({ slug }: { slug: ProjectSlug }) {
         </Link>
       )}
       <div className="grid gap-4 lg:grid-cols-12 lg:gap-x-6">
-        <h3 className="display text-[clamp(2.75rem,7vw,6rem)] lg:col-span-7">{project.title}</h3>
-        <div className="flex flex-col gap-3 lg:col-span-5 lg:pt-2">
-          <p className="max-w-[40ch] text-lg leading-snug">{project.tagline}</p>
+        <p className="max-w-[40ch] text-xl leading-snug lg:col-span-7">{project.tagline}</p>
+        <div className="flex flex-col gap-3 lg:col-span-5">
           <Meta project={project} />
           <div className="flex flex-wrap gap-x-6">
             <CaseLink project={project} />
@@ -78,7 +78,7 @@ function Feature({ slug }: { slug: ProjectSlug }) {
 
 export function Work() {
   return (
-    <div className="grid gap-20 lg:gap-32">
+    <div className="grid gap-20 pt-4 lg:gap-32 lg:pt-10">
       <Feature slug="the-crown-blackjack" />
       <Feature slug="whatifmate" />
       <Entry slug="suited" art="lg:col-span-9" text="lg:col-span-3 lg:self-end" />
